@@ -4,24 +4,40 @@ const Cars = () => {
   const [cars, setCars] = useState([]);
   const [filteredCars, setFilteredCars] = useState([]);
 
-  // Load data (simulate API)
   useEffect(() => {
     const carData = [
-      { id: 1, name: "BMW X5", price: 9500000 },
-      { id: 2, name: "Audi A6", price: 7000000 },
-      { id: 3, name: "Mercedes C-Class", price: 8500000 },
-      { id: 4, name: "Hyundai Creta", price: 1500000 },
-      { id: 5, name: "Tata Nexon", price: 1200000 },
+      {
+        id: 1,
+        name: "BMW X5",
+        price: 9500000,
+        image: "https://source.unsplash.com/400x300/?bmw",
+      },
+      {
+        id: 2,
+        name: "Audi A6",
+        price: 7000000,
+        image: "https://source.unsplash.com/400x300/?audi",
+      },
+      {
+        id: 3,
+        name: "Mercedes C-Class",
+        price: 8500000,
+        image: "https://source.unsplash.com/400x300/?mercedes",
+      },
+      {
+        id: 4,
+        name: "Hyundai Creta",
+        price: 1500000,
+        image: "https://source.unsplash.com/400x300/?car",
+      },
     ];
 
     setCars(carData);
     setFilteredCars(carData);
   }, []);
 
-  // Filter function
   const showLuxuryCars = () => {
-    const filtered = cars.filter((car) => car.price > 8000000);
-    setFilteredCars(filtered);
+    setFilteredCars(cars.filter((car) => car.price > 8000000));
   };
 
   const showAllCars = () => {
@@ -29,17 +45,23 @@ const Cars = () => {
   };
 
   return (
-    <div>
-      <h1>Available Cars 🚗</h1>
+    <div className="cars-page">
+      <h1 className="title">Explore Our Cars 🚗</h1>
 
-      <button onClick={showLuxuryCars}>Luxury Cars</button>
-      <button onClick={showAllCars}>All Cars</button>
+      <div className="filter-buttons">
+        <button onClick={showAllCars}>All Cars</button>
+        <button onClick={showLuxuryCars}>Luxury Cars</button>
+      </div>
 
-      <div className="car-container">
+      <div className="grid">
         {filteredCars.map((car) => (
           <div key={car.id} className="card">
-            <h3>{car.name}</h3>
-            <p>Price: ₹{car.price}</p>
+            <img src={car.image} alt={car.name} />
+            <div className="card-content">
+              <h3>{car.name}</h3>
+              <p>₹{car.price.toLocaleString()}</p>
+              <button className="buy-btn">View Details</button>
+            </div>
           </div>
         ))}
       </div>
